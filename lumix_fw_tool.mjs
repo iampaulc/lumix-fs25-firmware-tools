@@ -157,7 +157,7 @@ function detectProgramVma(rawCode) {
   // MN103S / AM33 reset vector pattern: FC DD <uint32_le addr> (MOV imm32, A0)
   if (rawCode.length >= 6 && rawCode[0] === 0xfc && (rawCode[1] === 0xdd || rawCode[1] === 0xdc)) {
     const entry = rawCode.readUInt32LE(2);
-    if (entry >= 0x70000000 && entry < 0x80000000) {
+    if (entry >= 0x40000000 && entry < 0x90000000) {
       return (entry & 0xffff0000) >>> 0;
     }
   }

@@ -1,12 +1,20 @@
 # Panasonic Lumix DMC-FS25 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `FS25_110.bin` (v1.10, 6489600 bytes)
-- **MD5 (@0x040)**: `9caa02d286f93a2261e6357a6a572d1e` (verified)
-- **SHA-256 roundtrip**: `74fc807c1c42f671b8613894d041a6d3fa919a8ff3efce5c1a32e432a1b09fd3`
-- **SDRAM VMA**: `0x75be0000`
-- **Ghidra 12.2 C**: **5 864 functions** (99.97% clean, 253 987 lines, 6.15 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (11)
+- **Camera**: Panasonic Lumix DMC-FS25
+- **SoC / CPU**: Venus Engine IV (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `FS25_110.bin` (v1.10, `6489600` bytes / `0x630600`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `9caa02d286f93a2261e6357a6a572d1e` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `74fc807c1c42f671b8613894d041a6d3fa919a8ff3efce5c1a32e432a1b09fd3`
+- **SDRAM Load Address (VMA)**: `0x75be0000`
+- **Ghidra 12.2 C Decompilation**: **5 864 functions** (**99.97% clean**, 253 987 lines, 6.15 MB) in `decompiled/fs25_program_all.c`
+
+---
+
+## 2. Partition Table (11 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -22,7 +30,9 @@
 | `09` | `osddata` | `0x460600` | `0x180000` (1536 KB) | `0x004c0000` |
 | `10` | `frame_pack` | `0x5e0600` | `0x50000` (320 KB) | `0x00bd0000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: FS25 v1.10 ===
